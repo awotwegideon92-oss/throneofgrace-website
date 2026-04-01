@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Throne of Grace Chapel International</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a252f;
+            --gold: #c5a021;
+            --white: #ffffff;
+            --bg-color: #f4f7f6;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: var(--bg-color); color: #333; scroll-behavior: smooth; }
+        
+        /* --- ACCESS MODAL --- */
+        #accessModal {
+            position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98); display: flex; justify-content: center; align-items: center;
+        }
+        .modal-content { 
+            background: white; padding: 40px; border-radius: 15px; text-align: center; 
+            max-width: 500px; width: 90%; box-shadow: 0 10px 30px rgba(197, 160, 33, 0.5);
+            max-height: 80vh; overflow-y: auto;
+        }
+        .hidden { display: none; }
+
+        /* --- HEADER --- */
+        header { background: var(--primary); color: white; padding: 15px 5%; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+        nav ul { list-style: none; display: flex; margin: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+
+        /* --- HERO SECTION --- */
+        #hero { 
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('praise_bg.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            background-color: #2c3e50;
+            padding: 120px 5%; text-align: center; color: white;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            height: 65vh;
+        }
+        #hero h1 { font-size: 3.8rem; color: var(--gold); margin: 0; text-shadow: 3px 3px 12px rgba(0,0,0,0.6); text-transform: uppercase; }
+        #hero p { font-size: 1.6rem; margin-top: 10px; font-weight: 300; }
+
+        /* --- CONTENT SECTIONS --- */
+        section { padding: 80px 10%; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-top: 4px solid var(--gold); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        
+        /* --- LEADERSHIP SPECIFIC STYLE --- */
+        .leader-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--gold);
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 30px; }
+        .gallery-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; transition: 0.3s; cursor: pointer; }
+        .gallery-grid img:hover { transform: scale(1.05); }
+
+        .locked-content { filter: blur(20px); pointer-events: none; user-select: none; transition: 0.8s; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--primary); color: white; padding: 60px 10%; text-align: center; }
+        .social-icons { font-size: 2.5rem; margin-top: 25px; }
+        .social-icons a { color: var(--gold); margin: 0 15px; text-decoration: none; transition: 0.3s; }
+        .social-icons a:hover { color: white; }
+
+        /* --- UI ELEMENTS --- */
+        button { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; font-size: 1rem; }
+        button:hover { background: var(--gold); color: var(--primary); }
+        .btn-preview { background: #27ae60; }
+        .btn-reopen { position: fixed; bottom: 20px; right: 20px; z-index: 10001; background: var(--gold); color: black; padding: 15px 20px; border-radius: 50px; font-weight: bold; cursor: pointer; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-size: 0.9rem; }
+        input { width: 90%; padding: 12px; margin: 15px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+    <div id="accessModal">
+        <div class="modal-content">
+            <div id="welcomeStep">
+                <h2 style="color:var(--gold)">Throne of Grace Chapel International</h2>
+                <p><strong>"Experience Divine Mercy & Grace"</strong></p>
+                <div style="text-align: left; background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px; line-height: 1.6;">
+                    <p>Welcome to our global digital sanctuary. We are a Bible-believing, prayer-driven community dedicated to spreading God's love to all nations.</p>
+                    <p>Before you enter, please know that full access to our <strong>Live Streams</strong> and <strong>Gallery</strong> requires registration.</p>
+                </div>
+                <button onclick="toChoice()">Proceed to sanctuary</button>
+            </div>
+
+            <div id="selection" class="hidden">
+                <h3>Select Your Access</h3>
+                <button class="btn-preview" onclick="preview()">Look Around (Preview Mode)</button> 
+                <p style="margin: 15px 0; color: #777;">— OR —</p>
+                <button onclick="showStep('member')">Login (Member ID)</button>
+                <button style="background:#555" onclick="showStep('guest')">Join as New Guest</button>
+            </div>
+
+            <div id="memberForm" class="hidden">
+                <h3>Enter Member ID</h3>
+                <input type="text" id="memberID" placeholder="Your ID (e.g. TOG123)">
+                <button onclick="login()">Enter sanctuary</button>
+                <p><small onclick="toChoice()" style="cursor:pointer; color:blue">Back to Selection</small></p>
+            </div>
+
+            <div id="guestForm" class="hidden">
+                <h3>Join Our Family</h3>
+                <input type="text" id="guestName" placeholder="Enter Your Full Name">
+                <button onclick="register()">Get Your Member ID</button>
+                <p><small onclick="toChoice()" style="cursor:pointer; color:blue">Back to Selection</small></p>
+            </div>
+        </div>
+    </div>
+
+    <button id="reopenBtn" class="btn-reopen hidden" onclick="reopenModal()">Log In / Register</button>
+
+    <header>
+        <div class="logo"><strong>TOG CHAPEL</strong></div>
+        <nav>
+            <ul>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#ministries">Ministries</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="hero">
+        <div class="hero-content">
+            <h1>Throne of Grace Chapel</h1>
+            <p>Where Mercy Meets Grace and Power is Revealed</p>
+        </div>
+    </div>
+
+    <section id="leadership">
+        <h2>Our Leadership</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="jpg.8.JPG" alt="General Overseer" class="leader-img">
+                <h3>Bishop Philip Cudjoe</h3>
+                <p>Leading the spiritual flock with divine vision and authority.</p>
+
+                <img src="jpg.7.JPG" alt="General Overseer" class="leader-img">
+                <h3>Rev Moses Hackman</h3>
+                <p>Leading the spiritual flock with divine vision and authority.</p>
+            </div>
+            <div class="card">
+                <img src="jpg.88.JPG" alt="Board of Elders" class="leader-img">
+                <h3>Board of Elders</h3>
+                <p>Guardians of church doctrine, wisdom, and administration.</p>
+            </div>
+            <div class="card">
+                <img src="jpg.9.JPG" alt="Prayer Mothers" class="leader-img">
+                <h3>Prayer Mothers</h3>
+                <p>Nurturing the generation through consistent intercession.</p>
+
+                 <div class="card">
+                <img src="jpg.73.JPG" alt="Prayer Mothers" class="leader-img">
+                <h3>Prayer Mothers</h3>
+                <p>Nurturing the generation through consistent intercession.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ministries" style="background: white;">
+        <h2>Church Ministries</h2>
+        <div class="grid">
+            <div class="card">
+             <img src="jpg34.JPG" alt="Youth Impact" class="Youth">   
+                <h3>Youth Impact</h3><p>Building strong pillars and leaders for the next generation.</p>
+            </div>
+            <div class="card">
+                <img src="jpg.99.JPG" alt="Prayer Music" class="leader-img">
+                <h3>Choir & Music</h3><p>Setting the atmosphere for the Holy Spirit through worship.</p>
+            </div>
+            <div class="card">
+                <img src="jpg.78.JPG" alt="Children" class="leader-img">
+                <h3>Children's Church</h3><p>Training children in the way of the Lord from an early age.</p>
+            </div>
+            <div class="card">
+                <img src="jpg.75.JPG" alt="Young Ladies" class="leader-img">
+                <h3>Evangelism Team</h3><p>Taking the light of the gospel to the unreached world.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: #eef2f3;">
+        <h2>Weekly Services</h2>
+        <div class="grid">
+            <div class="card"><h3>Sunday Worship</h3><p>First Service: 8:00 AM<br>Second Service: 10:30 AM</p></div>
+            <div class="card"><h3>Hour of Grace</h3><p>Wednesdays: 6:00 PM<br>(Bible Study & Prayer)</p></div>
+            <div class="card"><h3>Night Vigil</h3><p>Last Friday of Every Month<br>Time: 10:00 PM</p></div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Church Gallery</h2>
+        <p>A glimpse into our divine fellowship. Register or Login for full access.</p>
+        <div id="galleryArea" class="locked-content">
+            <div class="gallery-grid">
+                <img src="jpg.300.mp4" alt="Church 1" width="300" height="200">
+                <img src="100" alt="Church 2">
+                <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=400" alt="Church 3">
+                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=400" alt="Church 4">
+                <video width="640" height="360" controls>
+                    <source src="jpg.1000.mp4" type="video/mp4">
+                    
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 30px;">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Mercy Street, International Headquarters</p>
+            <p><i class="fas fa-phone"></i> +233 (0) 123 456 789</p>
+            <p><i class="fas fa-envelope"></i> contact@togchapel.org</p>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        
+        <p style="margin-top:40px; font-size: 0.85rem; opacity: 0.7;">&copy; 2026 Throne of Grace Chapel International. All Rights Reserved.</p>
+        <button onclick="adminCheck()" style="font-size: 10px; background: none; border: 1px solid #555; padding: 5px; color: #777;">View Database</button>
+    </footer>
+
+    <script>
+        if (!localStorage.getItem('togDB')) {
+            const initialMembers = [
+                { id: "TOG001", name: "Admin (Head Pastor)", type: "Member" }
+            ];
+            localStorage.setItem('togDB', JSON.stringify(initialMembers));
+        }
+
+        function toChoice() {
+            document.getElementById('welcomeStep').classList.add('hidden');
+            document.getElementById('memberForm').classList.add('hidden');
+            document.getElementById('guestForm').classList.add('hidden');
+            document.getElementById('selection').classList.remove('hidden');
+        }
+
+        function showStep(step) {
+            document.getElementById('selection').classList.add('hidden');
+            if (step === 'member') {
+                document.getElementById('memberForm').classList.remove('hidden');
+            } else if (step === 'guest') {
+                document.getElementById('guestForm').classList.remove('hidden');
+            }
+        }
+
+        function preview() {
+            document.getElementById('accessModal').classList.add('hidden');
+            document.getElementById('reopenBtn').classList.remove('hidden');
+        }
+
+        function reopenModal() {
+            document.getElementById('accessModal').classList.remove('hidden');
+            toChoice();
+        }
+
+        function unlockSite() {
+            document.getElementById('accessModal').style.display = "none";
+            document.getElementById('reopenBtn').classList.add('hidden');
+            document.getElementById('galleryArea').classList.remove('locked-content');
+        }
+
+        function login() {
+            const inputID = document.getElementById('memberID').value;
+            if (!inputID) return alert("Please enter your Member ID.");
+            const db = JSON.parse(localStorage.getItem('togDB'));
+            const user = db.find(m => m.id.toLowerCase() === inputID.toLowerCase());
+            if (user) {
+                alert("Welcome, " + user.name + "!");
+                unlockSite();
+            } else {
+                alert("Member ID not found.");
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('guestName').value;
+            if (!name) return alert("Please enter your name.");
+            const db = JSON.parse(localStorage.getItem('togDB'));
+            const newID = "TOG" + Math.floor(100 + Math.random() * 899);
+            db.push({ id: newID, name: name, type: "Online Guest" });
+            localStorage.setItem('togDB', JSON.stringify(db));
+            alert("Welcome! Your ID is: " + newID);
+            unlockSite();
+        }
+
+        function adminCheck() {
+            alert(localStorage.getItem('togDB'));
+        }
+    </script>
+</body>
+</html>
